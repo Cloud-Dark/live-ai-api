@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:ai.google.dev)",
+      "PowerShell(node --check \"D:\\\\project\\\\live-ai-api\\\\index.js\")",
+      "PowerShell($env:GEMINI_API_KEY = \\(Get-Content \".env\" | Where-Object { $_ -match '^GEMINI_API_KEY=' } | ForEach-Object { \\($_ -split '=',2\\)[1].Trim\\(\\) }\\); node -e \"fetch\\('https://generativelanguage.googleapis.com/v1beta/models?key=' + process.env.GEMINI_API_KEY\\).then\\(r=>r.json\\(\\)\\).then\\(j=>console.log\\(JSON.stringify\\(j.models?.filter\\(m => \\(m.supportedGenerationMethods||[]\\).some\\(x=>x.toLowerCase\\(\\).includes\\('bidi'\\) || x.toLowerCase\\(\\).includes\\('generatecontent'\\)\\)\\).map\\(m=>\\({name:m.name,methods:m.supportedGenerationMethods,displayName:m.displayName}\\)\\), null, 2\\)\\)\\).catch\\(e=>{console.error\\(e\\); process.exit\\(1\\)}\\)\")"
+    ]
+  }
+}
